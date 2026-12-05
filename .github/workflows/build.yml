@@ -1,0 +1,25 @@
+name: Build Spectral Beat Slicer VST3
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows-vst3:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure CMake
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+
+      - name: Build VST3 (Release)
+        run: cmake --build build --config Release --target SpectralBeatSlicer_VST3
+
+      - name: Upload Windows VST3 Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: SpectralBeatSlicer-Windows-VST3
+          path: build/SpectralBeatSlicer_artefacts/Release/VST3/Spectral Beat Slicer.vst3
