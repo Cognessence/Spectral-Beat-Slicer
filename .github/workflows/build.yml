@@ -12,8 +12,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup MSVC Developer Environment
+        uses: ilammy/msvc-dev-cmd@v1
+
       - name: Configure CMake
-        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+        run: cmake -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release
 
       - name: Build VST3 (Release)
         run: cmake --build build --config Release --target SpectralBeatSlicer_VST3
@@ -22,4 +25,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: SpectralBeatSlicer-Windows-VST3
-          path: build/SpectralBeatSlicer_artefacts/Release/VST3/Spectral Beat Slicer.vst3
+          path: build/**/VST3/Spectral Beat Slicer.vst3
